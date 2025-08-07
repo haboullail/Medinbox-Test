@@ -1,0 +1,102 @@
+/* Variables */
+$color-available: #10b981;
+$color-in-use: #0b6df5;
+$color-maintenance: #ef4444;
+
+/* Layout */
+.equipment-container {
+  padding: 1.5rem;
+  background: white;
+  border-radius: 8px;
+  max-width: 800px;
+  margin: 2rem auto;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+}
+
+.title {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Table Styles */
+.p-datatable {
+  .p-datatable-thead > tr > th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    border: 1px solid #e5e7eb;
+    padding: 0.75rem 1rem;
+  }
+
+  .p-datatable-tbody > tr > td {
+    border: 1px solid #e5e7eb;
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+  }
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: capitalize;
+
+  &.status-available {
+    background-color: rgba($color-available, 0.1);
+    color: $color-available;
+  }
+
+  &.status-in-use {
+    background-color: rgba($color-in-use, 0.1);
+    color: $color-in-use;
+  }
+
+  &.status-maintenance {
+    background-color: rgba($color-maintenance, 0.1);
+    color: $color-maintenance;
+  }
+}
+
+/* Pagination */
+.p-paginator {
+  border: 1px solid #e5e7eb;
+  border-top: none;
+  background-color: #f8f9fa;
+  padding: 0.75rem 1rem;
+}
+
+/* Style du badge de rôle */
+.role-badge {
+ margin-top: 8px;
+  font-weight: 600;
+  font-size: 12px;
+  margin-left: 12px;
+}
+
+/* Alignement du bouton */
+.action-bar {
+  margin: 1rem 0;
+  text-align: right;
+}
+
+/* Adaptation du header */
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  justify-content: space-between;
+}
+.header-title{
+   display: flex;
+  align-items: center;
+}
+.p-button, .pi{
+  font-size: 14px !important;
+}

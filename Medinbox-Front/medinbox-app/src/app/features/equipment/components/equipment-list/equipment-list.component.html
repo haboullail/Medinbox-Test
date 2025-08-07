@@ -1,0 +1,69 @@
+<div class="equipment-container">
+  <!-- Header with role badge -->
+  <div class="header">
+    <div class="header-title">
+    <h2>Equipment List</h2>
+    <span class="role-badge" [style.color]="getRoleColor()">
+      {{ currentRole?.toUpperCase() || 'NO ROLE' }}
+    </span>
+    </div>
+    <div *ngIf="permissions.write" class="action-bar">
+    <button pButton 
+            icon="pi pi-plus" 
+            label="Add Equipment"
+            class="p-button-success"
+            routerLink="/equipment/add">
+    </button>
+  </div>
+  </div>
+<p-progressSpinner *ngIf="equipments.length == 0 && equipments == undefined"></p-progressSpinner>
+  <!-- Add button (visible only with write permission) -->
+  
+
+  <!-- Main content -->
+  <div *ngIf="permissions.read ;  else noAccess">
+    <p-table 
+      [value]="equipments" 
+      [lazy]="true"
+      (onLazyLoad)="loadEquipmentsLazy($event)"
+      [paginator]="true"
+      [rows]="5"
+      [totalRecords]="totalRecords"
+      [loading]="loading"
+      [sortOrder]="1"
+      [sortField]="'createdAt'"
+      styleClass="p-datatable-striped"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Name</th>
+          <th>Location</th>
+          <th>Status</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-equipment>
+        <tr [class.highlight-row]="equipment.id === highlightedId">
+          <td>{{ equipment.name }}</td>
+          <td>{{ equipment.location }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="getStatusClass(equipment.status)">
+              {{ equipment.status || 'Unknown' }}
+            </span>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  
+
+  <ng-template #noAccess>
+    <div class="no-access-message">
+      <i class="pi pi-ban"></i>
+      <p>Access denied. Insufficient permissions.</p>
+    </div>
+  </ng-template>
+</div>
+
+<p-toast></p-toast>

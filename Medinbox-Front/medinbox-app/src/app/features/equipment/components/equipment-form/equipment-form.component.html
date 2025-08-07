@@ -1,0 +1,63 @@
+<p-toast></p-toast>
+
+<div class="form-container">
+  <h3>Add Equipment</h3>
+
+  <form [formGroup]="equipmentForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Name</label>
+      <input
+        pInputText
+        type="text"
+        formControlName="name"
+        placeholder="Equipment name"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Location</label>
+      <input
+        pInputText
+        type="text"
+        formControlName="location"
+        placeholder="Location"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <p-dropdown
+        [options]="statuses"
+        formControlName="status"
+        placeholder="Select status"
+        optionLabel="label"
+        optionValue="value">
+      </p-dropdown>
+    </div>
+
+    <div class="buttons">
+      <button 
+        pButton 
+        type="submit" 
+        label="Save" 
+        class="p-button-success" 
+        [disabled]="equipmentForm.invalid">
+      </button>
+
+      <!-- <button
+        pButton
+        label="Cancel"
+        class="p-button-secondary"
+        routerLink="/equipment"
+        (click)="onCancel()">
+        </button> -->
+        <button
+          pButton
+          label="Retour"
+          class="p-button-secondary"
+          routerLink="/equipment"
+          (click)="onCancel()">
+      </button>
+    </div>  
+  </form>
+</div>
